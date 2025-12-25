@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Home</title>
+    <style>
+        /* Reuse existing body and .login-card styles from previous steps */
+
+.dashboard-card {
+    text-align: center;
+    max-width: 500px; /* Slightly wider for dashboard content */
+}
+
+.user-profile {
+    margin-bottom: 2rem;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: #667eea;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+}
+
+.dashboard-content {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+.logout-button {
+    width: 100%;
+    background-color: #e53e3e; /* Red color for logout */
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+    background-color: #c53030;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 62, 62, 0.3);
+}
+
+    </style>
+</head>
+<body>
+
+    {% if request.user.is_authenticated %}
+    <div class="login-card dashboard-card">
+        <div class="user-profile">
+            <div class="avatar" role="img" aria-label="User avatar">{{ request.user.username|slice:":1"|upper }}</div>
+            <h2>Welcome, {{ request.user.username|default:"User" }}!</h2>
+            <p class="subtitle">You have successfully logged in.</p>
+        </div>
+
+        <div class="dashboard-content">
+            <p>
+                Authintication is complete . the user is signed in correctly.
+
+            </p>
+        </div>
+
+        <!-- Django Logout Form (Requires POST for security) -->
+        <form method="POST" action="{% url 'logout' %}" style="margin-top:1rem;">
+            {% csrf_token %}
+            <button type="submit" class="logout-button" aria-label="Logout">Logout</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="login-card dashboard-card">
+        <h2>Welcome</h2>
+        <p class="subtitle">Please <a href="{% url 'login' %}">log in</a> to access your dashboard.</p>
+    </div>
+    {% endif %}
+
+</body>
+</html>
